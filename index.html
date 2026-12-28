@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Ibarissene — Candidate Alternance TSSR</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#F8F6F3',      // Fond principal blanc cassé doux
+                        surface: '#FFFFFF',     // Cartes et header blanc pur
+                        borderline: '#E5E0D8',  // Bordures douces
+                        ink: {
+                            DEFAULT: '#1F2421', // Texte principal anthracite foncé
+                            muted: '#5C5852',   // Texte secondaire gris chaud
+                        },
+                        wine: {
+                            DEFAULT: '#5A1C29', // Accent principal bordeaux profond
+                            hover: '#702434',   // Hover bordeaux
+                            pale: '#F7EFF1',    // Fond badge bordeaux très clair
+                            border: '#E5CDD2',  // Bordure bordeaux douce
+                        },
+                        sage: {
+                            DEFAULT: '#2B443C', // Accent technique vert forêt/sauge
+                            pale: '#EEF3F1',    // Fond très clair vert sauge
+                            border: '#D2DFDA',  // Bordure douce vert sauge
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8F6F3;
+            color: #1F2421;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Barre de défilement discrète */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F6F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A1C29;
+        }
+    </style>
+</head>
+<body class="selection:bg-wine selection:text-white min-h-screen flex flex-col">
+
+    <!-- 1. HEADER STICKY SIMPLE -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-surface/95 border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="font-semibold tracking-tight text-ink flex items-center gap-2.5 text-base">
+                <span class="w-2.5 h-2.5 rounded-full bg-wine inline-block"></span>
+                <span>Sarah Ibarissene</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm text-ink-muted font-medium">
+                <a href="#competences" class="hover:text-wine transition-colors">Bases techniques</a>
+                <a href="#projets" class="hover:text-wine transition-colors">Projets</a>
+                <a href="#formation" class="hover:text-wine transition-colors">Formation & Certificats</a>
+                <a href="#experience" class="hover:text-wine transition-colors">Parcours</a>
+            </nav>
+
+            <!-- Menu mobile compact -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl border border-borderline text-ink hover:text-wine hover:border-wine-border transition-colors" aria-label="Ouvrir le menu">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Navigation mobile déroulante -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-borderline bg-surface px-4 py-3 space-y-2 text-sm font-medium text-ink-muted">
+            <a href="#competences" class="block py-2 hover:text-wine transition-colors">Bases techniques</a>
+            <a href="#projets" class="block py-2 hover:text-wine transition-colors">Projets</a>
+            <a href="#formation" class="block py-2 hover:text-wine transition-colors">Formation & Certificats</a>
+            <a href="#experience" class="block py-2 hover:text-wine transition-colors">Parcours</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20 w-full">
+
+        <!-- 2. HERO / PROFIL -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-pale border border-wine-border text-wine text-xs sm:text-sm font-medium">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Candidate à une alternance TSSR (apprentissage ou professionnalisation) — Rentrée Simplon le 22 février 2027 (entrée en entreprise possible avant)</span>
+                </div>
+
+                <div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink">
+                        Sarah Ibarissene
+                    </h1>
+                    <p class="mt-3 text-lg sm:text-xl text-ink-muted font-normal">
+                        Candidate à une alternance Technicienne Systèmes et Réseaux (TSSR) <span class="text-wine mx-1.5 font-semibold">•</span> Reconversion professionnelle
+                    </p>
+                </div>
+
+                <p class="text-base sm:text-lg text-ink leading-relaxed max-w-2xl">
+                    Après 11 ans en hôtellerie-restauration, dont des postes de direction, je me reconvertis vers les métiers des systèmes et réseaux. Je souhaite mettre ma gestion du stress, mon sens du service client, mon autonomie et ma capacité à résoudre des problèmes sous pression au service d'une équipe informatique. Admise chez Simplon pour la formation TSSR (rentrée le 22 février 2027), je me forme chaque jour en autodidacte et je pratique sur de vraies machines pour acquérir des bases concrètes avant mon entrée en entreprise.
+                </p>
+
+                <!-- Coordonnées épurées et confidentielles -->
+                <div class="flex flex-wrap items-center gap-y-2.5 gap-x-4 pt-2 text-sm text-ink-muted">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-wine"></i>
+                        <span>Le Moule, Guadeloupe</span>
+                    </div>
+                    <span class="text-borderline hidden sm:inline">|</span>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="car" class="w-4 h-4 text-wine"></i>
+                        <span>Permis B, véhicule personnel</span>
+                    </div>
+                    <span class="text-borderline hidden sm:inline">|</span>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-sage"></i>
+                        <span>Tél. disponible sur demande</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 cartes chiffres clés à droite -->
+            <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm hover:border-wine-border transition-colors">
+                    <div class="flex items-center justify-between">
+                        <span class="text-3xl font-bold text-ink">11 ans</span>
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine border border-wine-border/60">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-ink-muted">De terrain, gestion d'urgences et management de 15 à 30 personnes</p>
+                </div>
+
+                <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm hover:border-wine-border transition-colors">
+                    <div class="flex items-center justify-between">
+                        <span class="text-3xl font-bold text-ink">4</span>
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine border border-wine-border/60">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-ink-muted">Certificats obtenus en décembre 2026 : NVIDIA, LearnQuest, Univ. Michigan, Cisco</p>
+                </div>
+
+                <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm hover:border-wine-border transition-colors">
+                    <div class="flex items-center justify-between">
+                        <span class="text-3xl font-bold text-ink">3</span>
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine border border-wine-border/60">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-ink-muted">Projets pratiques concrets réalisés sur matériel et réseau réels</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BASES TECHNIQUES & PRATIQUE PERSONNELLE -->
+        <section id="competences" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderline pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-ink">Bases Techniques & Pratique Personnelle</h2>
+                    <p class="text-sm text-ink-muted mt-1">Apprentissage autodidacte quotidien sur machines réelles et en environnement virtualisé.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Systèmes & Virtualisation -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm hover:border-wine-border transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Systèmes & Virtualisation</h3>
+                    </div>
+                    <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                        Linux (Mint, Lite, Ubuntu en VM), Windows, découverte de la virtualisation (QEMU/KVM, virt-manager), mises à jour et entretien au terminal (<code class="font-mono text-xs bg-sage-pale text-sage px-1.5 py-0.5 rounded border border-sage-border">apt</code>).
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Linux Mint / Lite</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Ubuntu en VM</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Windows</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">QEMU/KVM</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">virt-manager</span>
+                    </div>
+                </div>
+
+                <!-- Réseaux -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm hover:border-wine-border transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Réseaux</h3>
+                    </div>
+                    <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                        Bases TCP/IP, adresses IP et MAC, ARP, Wi-Fi (bandes 2,4/5 GHz, canaux, WPA2/WPA3) ; exploration de mon réseau domestique au terminal.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">ip a</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">ip neigh</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">nmcli</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">netsh</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage font-sans">Packet Tracer</span>
+                    </div>
+                </div>
+
+                <!-- Matériel & Dépannage -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm hover:border-wine-border transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Matériel & Dépannage</h3>
+                    </div>
+                    <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                        BIOS/UEFI, Secure Boot, retrait et manipulation de SSD, clés USB bootables (Rufus, Ventoy), gestion de fichiers et diagnostic matériel de base.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">BIOS/UEFI</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Secure Boot</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Rufus</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Ventoy</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Diagnostic SSD</span>
+                    </div>
+                </div>
+
+                <!-- Scripting & Méthode -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm hover:border-wine-border transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="file-code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Scripting & Méthode</h3>
+                    </div>
+                    <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                        Python (bases, fonctions, lecture de fichiers). Rédaction de fiches de procédure personnelles (installation, BIOS, Wi-Fi, commandes) avec étape de vérification systématique.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Python</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Fiches de procédure</span>
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sage-pale border border-sage-border text-sage">Vérification systématique</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJETS PRATIQUES (Filtres interactifs) -->
+        <section id="projets" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderline pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-ink">Projets Pratiques</h2>
+                    <p class="text-sm text-ink-muted mt-1">Interventions réelles et laboratoire personnel documentés.</p>
+                </div>
+
+                <!-- Boutons de filtre -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-medium bg-wine text-white border border-wine transition-all shadow-sm cursor-pointer">
+                        Tous
+                    </button>
+                    <button data-filter="materiel" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-surface text-ink-muted hover:text-wine border border-borderline hover:border-wine-border transition-all cursor-pointer">
+                        Matériel / Linux
+                    </button>
+                    <button data-filter="reseau" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-surface text-ink-muted hover:text-wine border border-borderline hover:border-wine-border transition-all cursor-pointer">
+                        Réseau
+                    </button>
+                    <button data-filter="virtualisation" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-surface text-ink-muted hover:text-wine border border-borderline hover:border-wine-border transition-all cursor-pointer">
+                        Virtualisation
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6" id="projects-grid">
+                <!-- Projet 1: HP 250 G6 -->
+                <article data-category="materiel" class="project-card bg-surface border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm transition-all hover:border-wine-border">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                        <div>
+                            <span class="inline-block text-xs font-medium text-wine bg-wine-pale border border-wine-border/60 px-2.5 py-1 rounded-lg mb-2">
+                                Pour un particulier • Matériel / Linux
+                            </span>
+                            <h3 class="text-xl font-semibold text-ink">Dépannage d'un PC portable HP 250 G6</h3>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-canvas border border-borderline text-sage self-start">
+                            <i data-lucide="laptop" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-wine font-semibold mb-2">Problème</p>
+                            <p class="text-ink-muted">
+                                Blocage BIOS (mot de passe, clavier interne non détecté), Wi-Fi hors service, sauvegarde critique nécessaire.
+                            </p>
+                        </div>
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-sage font-semibold mb-2">Actions réalisées</p>
+                            <p class="text-ink-muted">
+                                Déblocage clavier externe, désactivation Secure Boot, lancement manuel de GRUB depuis la partition EFI, diagnostic/réparation Wi-Fi au terminal, sauvegarde de <strong class="text-ink">4 077 fichiers</strong> sur SSD externe (comptés avant/après et triés par type), retrait du SSD interne et installation de Linux Lite depuis un second PC.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-borderline flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-ink-muted font-medium mr-1">Outils :</span>
+                        <code class="font-mono bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage">rfkill</code>
+                        <code class="font-mono bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage">NetworkManager</code>
+                        <code class="font-mono bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage">nmcli</code>
+                        <code class="font-mono bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage">find</code>
+                        <code class="font-mono bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage">mv</code>
+                    </div>
+                </article>
+
+                <!-- Projet 2: Caméra Wi-Fi -->
+                <article data-category="reseau" class="project-card bg-surface border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm transition-all hover:border-wine-border">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                        <div>
+                            <span class="inline-block text-xs font-medium text-wine bg-wine-pale border border-wine-border/60 px-2.5 py-1 rounded-lg mb-2">
+                                Chez une particulière • Réseau
+                            </span>
+                            <h3 class="text-xl font-semibold text-ink">Installation d'une caméra de surveillance Wi-Fi</h3>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-canvas border border-borderline text-sage self-start">
+                            <i data-lucide="wifi" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-wine font-semibold mb-2">Problème</p>
+                            <p class="text-ink-muted">
+                                Échec d'appairage (caméra 2,4 GHz uniquement, Livebox mélangeant 2,4/5 GHz en WPA2/WPA3).
+                            </p>
+                        </div>
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-sage font-semibold mb-2">Actions réalisées</p>
+                            <p class="text-ink-muted">
+                                Accès interface box (<code class="font-mono text-xs text-ink font-medium">192.168.1.1</code>), séparation bandes 2,4/5 GHz, passage en WPA2 sur canal fixe, réinitialisation/appairage et test de reconnexion après redémarrage de la box.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-borderline flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-ink-muted font-medium mr-1">Notions :</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">2,4/5 GHz</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">WPA2/WPA3</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">Canal fixe</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">Livebox</span>
+                    </div>
+                </article>
+
+                <!-- Projet 3: Virtualisation Lenovo -->
+                <article data-category="virtualisation" class="project-card bg-surface border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm transition-all hover:border-wine-border">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                        <div>
+                            <span class="inline-block text-xs font-medium text-wine bg-wine-pale border border-wine-border/60 px-2.5 py-1 rounded-lg mb-2">
+                                Pratique personnelle • Virtualisation
+                            </span>
+                            <h3 class="text-xl font-semibold text-ink">Laboratoire de virtualisation sur PC Lenovo</h3>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-canvas border border-borderline text-sage self-start">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-wine font-semibold mb-2">Problème</p>
+                            <p class="text-ink-muted">
+                                Essai non concluant avec VirtualBox sous Linux Mint.
+                            </p>
+                        </div>
+                        <div class="bg-canvas border border-borderline rounded-xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-sage font-semibold mb-2">Actions réalisées</p>
+                            <p class="text-ink-muted">
+                                Installation et entretien de Linux Mint au terminal, désinstallation propre de VirtualBox, passage à QEMU/KVM et virt-manager, diagnostic CPU/RAM/stockage, changement de miroir de mises à jour et création d'une VM Ubuntu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-borderline flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-ink-muted font-medium mr-1">Environnement :</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">Linux Mint</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">QEMU/KVM</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">virt-manager</span>
+                        <span class="bg-sage-pale border border-sage-border px-2 py-0.5 rounded text-sage font-medium">VM Ubuntu</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. FORMATION, CERTIFICATS & PARCOURS EN COURS -->
+        <section id="formation" class="space-y-8 scroll-mt-24">
+            <div class="border-b border-borderline pb-4">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-ink">Formation, Certificats & Parcours en cours</h2>
+                <p class="text-sm text-ink-muted mt-1">Une montée en compétence continue et structurée.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Formation -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Formation</h3>
+                    </div>
+
+                    <ul class="space-y-4 text-sm">
+                        <li class="relative pl-4 border-l-2 border-wine">
+                            <p class="font-semibold text-ink">Simplon — TSSR en alternance</p>
+                            <p class="text-ink-muted text-xs mt-0.5">Entrée le 22 février 2027 (début possible en entreprise avant)</p>
+                        </li>
+                        <li class="relative pl-4 border-l-2 border-borderline">
+                            <p class="font-medium text-ink">UFR STAPS Reims</p>
+                            <p class="text-ink-muted text-xs mt-0.5">2014–2016</p>
+                        </li>
+                        <li class="relative pl-4 border-l-2 border-borderline">
+                            <p class="font-medium text-ink">Baccalauréat ST2S</p>
+                            <p class="text-ink-muted text-xs mt-0.5">Sciences et Technologies de la Santé et du Social</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Certificats obtenus -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Certificats (Déc. 2026)</h3>
+                    </div>
+
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-ink">Introduction to Networking</p>
+                                <p class="text-xs text-ink-muted">NVIDIA - Coursera</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-ink">Linux Fundamentals</p>
+                                <p class="text-xs text-ink-muted">LearnQuest - Coursera</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-ink">Python Basics</p>
+                                <p class="text-xs text-ink-muted">Univ. du Michigan - Coursera</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-ink">Premiers pas avec Packet Tracer</p>
+                                <p class="text-xs text-ink-muted">Cisco</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Parcours en cours -->
+                <div class="bg-surface border border-borderline rounded-2xl p-6 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 rounded-xl bg-wine-pale text-wine">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Parcours en cours</h3>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-ink font-medium">Google IT Support</span>
+                                <span class="text-xs text-ink-muted">Cours 2/5, Réseaux — 40%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden border border-borderline">
+                                <div class="h-full bg-wine rounded-full" style="width: 40%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-ink font-medium">Python 3 Programming</span>
+                                <span class="text-xs text-ink-muted">Cours 2/5 — 40%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden border border-borderline">
+                                <div class="h-full bg-wine rounded-full" style="width: 40%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-ink font-medium">Linux, parcours LFCA</span>
+                                <span class="text-xs text-ink-muted">Cours 2/4 — 50%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-canvas rounded-full overflow-hidden border border-borderline">
+                                <div class="h-full bg-sage rounded-full" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EXPÉRIENCE PROFESSIONNELLE -->
+        <section id="experience" class="space-y-8 scroll-mt-24">
+            <div class="border-b border-borderline pb-4">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-ink">Expérience Professionnelle</h2>
+                <p class="text-sm text-ink-muted mt-1">11 ans en hôtellerie-restauration, jusqu'à la direction d'établissement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Timeline verticale -->
+                <div class="lg:col-span-7 space-y-5 relative before:absolute before:inset-0 before:ml-2.5 before:-translate-x-px before:h-full before:w-0.5 before:bg-borderline">
+                    
+                    <div class="relative flex items-start gap-5">
+                        <div class="w-5 h-5 rounded-full bg-wine border-4 border-canvas shrink-0 mt-1.5 z-10 shadow-sm"></div>
+                        <div class="bg-surface border border-borderline rounded-2xl p-5 flex-grow shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-semibold text-ink">Directrice d'établissement</h3>
+                                <span class="text-xs font-mono text-ink-muted">Nov. 2023 – Févr. 2025</span>
+                            </div>
+                            <p class="text-sm text-wine font-medium mt-1">Au Bureau, Reims</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start gap-5">
+                        <div class="w-5 h-5 rounded-full bg-sage border-4 border-canvas shrink-0 mt-1.5 z-10"></div>
+                        <div class="bg-surface border border-borderline rounded-2xl p-5 flex-grow shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-semibold text-ink">Responsable de restaurant</h3>
+                                <span class="text-xs font-mono text-ink-muted">Févr. – Nov. 2023</span>
+                            </div>
+                            <p class="text-sm text-ink-muted mt-1">Chez Clémentine, Reims</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start gap-5">
+                        <div class="w-5 h-5 rounded-full bg-sage border-4 border-canvas shrink-0 mt-1.5 z-10"></div>
+                        <div class="bg-surface border border-borderline rounded-2xl p-5 flex-grow shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-semibold text-ink">Chef de rang puis manager</h3>
+                                <span class="text-xs font-mono text-ink-muted">Nov. 2021 – Févr. 2023</span>
+                            </div>
+                            <p class="text-sm text-ink-muted mt-1">Le Bistro des Anges, Reims</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start gap-5">
+                        <div class="w-5 h-5 rounded-full bg-borderline border-4 border-canvas shrink-0 mt-1.5 z-10"></div>
+                        <div class="bg-surface border border-borderline rounded-2xl p-5 flex-grow shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-semibold text-ink">Service en hôtellerie-restauration</h3>
+                                <span class="text-xs font-mono text-ink-muted">2014 – 2021</span>
+                            </div>
+                            <p class="text-sm text-ink-muted mt-1">Reims, Champillon, Juan-les-Pins</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Encadré Atouts transférables -->
+                <div class="lg:col-span-5 bg-wine-pale border border-wine-border rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-xl bg-wine text-white shadow-sm">
+                            <i data-lucide="repeat" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-ink">Atouts transférables vers l'IT</h3>
+                    </div>
+
+                    <ul class="space-y-3.5 text-sm text-ink">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <span>Encadrement et formation d'équipes (<strong>15 à 30 personnes</strong>)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <span>Gestion des urgences et des imprévus en continu</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <span>Relation client</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <span>Coordination des fournisseurs</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+                            <span>Organisation (plannings, devis, recrutement)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ATOUTS, LANGUES, BUREAUTIQUE & INTÉRÊTS -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 text-wine mb-3">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Atouts</h3>
+                </div>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                    Persévérance, curiosité, rigueur, autonomie, résolution de problèmes sous pression.
+                </p>
+            </div>
+
+            <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 text-wine mb-3">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Langues</h3>
+                </div>
+                <ul class="text-sm text-ink-muted space-y-1.5">
+                    <li><strong class="text-ink">Français :</strong> langue maternelle</li>
+                    <li><strong class="text-ink">Anglais :</strong> cours techniques suivis en anglais, pratique orale clientèle touristique</li>
+                </ul>
+            </div>
+
+            <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 text-wine mb-3">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Bureautique</h3>
+                </div>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                    Suite Microsoft Office, environnement Google Workspace.
+                </p>
+            </div>
+
+            <div class="bg-surface border border-borderline rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 text-wine mb-3">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Intérêts</h3>
+                </div>
+                <p class="text-sm text-ink-muted leading-relaxed">
+                    Neurosciences, psychologie, lecture, randonnée.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER SOBRE -->
+    <footer class="border-t border-borderline bg-surface py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-ink-muted">
+            <p>© 2026 Sarah Ibarissene — Le Moule, Guadeloupe</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Filtrage interactif des projets
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                // Mise à jour visuelle des boutons de filtre
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-wine', 'text-white', 'border-wine', 'shadow-sm');
+                    b.classList.add('bg-surface', 'text-ink-muted', 'border-borderline');
+                });
+                btn.classList.remove('bg-surface', 'text-ink-muted', 'border-borderline');
+                btn.classList.add('bg-wine', 'text-white', 'border-wine', 'shadow-sm');
+
+                // Filtrage des cartes projet
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
